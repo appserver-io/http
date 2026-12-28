@@ -28,7 +28,7 @@ namespace AppserverIo\Http;
  * @link      https://github.com/appserver-io/http
  * @link      https://www.appserver.io
  */
-class HttpPartTest extends \PHPUnit_Framework_TestCase
+class HttpPartTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Holds the part implementation
@@ -42,7 +42,7 @@ class HttpPartTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp() {
+    public function setUp(): void {
         $this->part = new HttpPart();
     }
 

@@ -31,7 +31,7 @@ use AppserverIo\Http\Authentication\BasicAuthentication;
  * @link      https://github.com/appserver-io/http
  * @link      http://www.appserver.io/
  */
-class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
+class BasicAuthenticationTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -54,7 +54,7 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->config = array(
             'type' => '\AppserverIo\Http\Authentication\BasicAuthentication',
@@ -72,7 +72,7 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
     public function testGetAuthenticateHeader()
     {
         $header = $this->testClass->getAuthenticateHeader();
-        $this->assertContains('Basic', $header);
-        $this->assertContains('Basic-Test-Realm', $header);
+        $this->assertStringContainsString('Basic', $header);
+        $this->assertStringContainsString('Basic-Test-Realm', $header);
     }
 }

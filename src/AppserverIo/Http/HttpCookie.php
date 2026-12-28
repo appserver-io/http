@@ -146,10 +146,10 @@ class HttpCookie implements CookieInterface
         if ($expires instanceof \Datetime) {
             $expires = $expires->getTimestamp();
         }
-        if (! is_integer($expires)) {
+        if (! is_int($expires)) {
             throw new \InvalidArgumentException('The parameter "expires" passed to the Cookie constructor must be a unix timestamp or a DateTime object.', 1345108785);
         }
-        if ($maximumAge !== null && ! is_integer($maximumAge)) {
+        if ($maximumAge !== null && ! is_int($maximumAge)) {
             throw new \InvalidArgumentException('The parameter "maximumAge" passed to the Cookie constructor must be an integer value.', 1345108786);
         }
         if ($domain !== null && preg_match(self::PATTERN_DOMAIN, $domain) !== 1) {
@@ -223,7 +223,7 @@ class HttpCookie implements CookieInterface
                     case 'EXPIRES':
                         try {
                             $expiresAttribute = new \DateTime($attributeValue);
-                        } catch (\Exception $exception) {
+                        } catch (\Throwable $exception) {
                             // as of RFC 6265 Section 5.2.1, a non parsable Expires date should result into
                             // ignoring, but since the Cookie constructor relies on it, we'll
                             // assume a Session cookie with an expiry date of 0.

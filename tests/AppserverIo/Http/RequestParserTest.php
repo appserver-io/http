@@ -28,7 +28,7 @@ namespace AppserverIo\Http;
  * @link      https://github.com/appserver-io/http
  * @link      https://www.appserver.io
  */
-class RequestParserTest extends \PHPUnit_Framework_TestCase
+class RequestParserTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -41,7 +41,7 @@ class RequestParserTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $request = new HttpRequest();
         $response = new HttpResponse();
@@ -456,10 +456,10 @@ class RequestParserTest extends \PHPUnit_Framework_TestCase
     /**
      * Test uri normalizing on unsecure uri with possible directory traversal attack
      *
-     * @expectedException \AppserverIo\Http\HttpException
      */
     public function testUriNormalizingOnUnsecureUri()
     {
+        $this->expectException(\AppserverIo\Http\HttpException::class);
         $parser = $this->parser;
         $uri = '/%2F..%2F..%2F..%2F';
         $parser::normalizeUri($uri);
@@ -468,10 +468,10 @@ class RequestParserTest extends \PHPUnit_Framework_TestCase
     /**
      * Test start line parsing when relative uri path was given
      *
-     * @expectedException \AppserverIo\Http\HttpException
      */
     public function testInvalidStartLineParsingWithRelativeUri()
     {
+        $this->expectException(\AppserverIo\Http\HttpException::class);
         $parser = $this->parser;
         $uri = 'test/%2F..%2F..%2F..%2F';
         $parser->parseStartLine('GET ' . $uri . ' HTTP/1.1' . "\r\n");

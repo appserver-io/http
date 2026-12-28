@@ -101,7 +101,7 @@ class HttpPart implements PartInterface
         $instance = null;
         try {
             $instance = new self($streamWrapper, $maxMemory);
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             throw $e;
         }
         return $instance;
@@ -299,5 +299,37 @@ class HttpPart implements PartInterface
             return intval($ini_v) * ($s[strtolower(substr($ini_v, -1))] ?: 1);
         }
         return $uploadMaxFilesizeIniValue;
+    }
+
+    /**
+     * Passes the content instead of the stream, as each thread needs a stream of its own.
+     *
+     * @return array The data to pass to another thread
+     */
+    public function __serialize(): array
+    {
+        $data = get_object_vars($this);
+        $data['inputStream'] = is_resource($this->inputStream) ? stream_get_contents($this->inputStream, -1, 0) : '';
+        return $data;
+    }
+
+    /**
+     * Restores the part with a new stream.
+     *
+     * @param array $data The data returned by __serialize()
+     *
+     * @return void
+     */
+    public function __unserialize(array $data): void
+    {
+        $content = $data['inputStream'];
+        unset($data['inputStream']);
+        foreach ($data as $name => $value) {
+            $this->$name = $value;
+        }
+        $this->__construct();
+        if ($content !== '') {
+            $this->putContent($content);
+        }
     }
 }

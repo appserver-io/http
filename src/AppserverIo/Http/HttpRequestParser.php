@@ -37,6 +37,13 @@ class HttpRequestParser implements HttpRequestParserInterface
 {
 
     /**
+     * The part.
+     *
+     * @var mixed
+     */
+    protected $part;
+
+    /**
      * Holds the request instance to prepare
      *
      * @var \AppserverIo\Psr\HttpMessage\RequestInterface

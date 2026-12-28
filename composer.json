@@ -36,12 +36,11 @@
         }
     ],
     "require": {
-        "php": ">=5.4.0",
-        "appserver-io-psr/http-message": "~1.0",
-        "ircmaxell/password-compat": "~1.0"
+        "php": ">=8.2",
+        "appserver-io-psr/http-message": "^2.0"
     },
     "require-dev": {
-        "appserver-io/build": "~1.0"
+        "phpunit/phpunit": "^10.5"
     },
     "autoload": {
         "psr-0": {
