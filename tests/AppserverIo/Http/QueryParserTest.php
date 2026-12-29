@@ -28,7 +28,7 @@ namespace AppserverIo\Http;
  * @link      https://github.com/appserver-io/http
  * @link      https://www.appserver.io
  */
-class HttpQueryParserTest extends \PHPUnit_Framework_TestCase
+class QueryParserTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -43,7 +43,7 @@ class HttpQueryParserTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->queryParser = new HttpQueryParser();
     }

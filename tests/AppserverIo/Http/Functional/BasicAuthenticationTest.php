@@ -32,7 +32,7 @@ use AppserverIo\Psr\HttpMessage\Protocol;
  * @link      https://github.com/appserver-io/http
  * @link      http://www.appserver.io/
  */
-class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
+class BasicAuthenticationTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -55,7 +55,7 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->initTestEnvironment('htpasswd_crypt');
     }
@@ -103,11 +103,11 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \AppserverIo\Http\Authentication\AuthenticationException
-     * @expectedExceptionMessageRegExp /Missing or invalid "file"/
      */
     public function testBrokenCredentialFile()
     {
+        $this->expectException(\AppserverIo\Http\Authentication\AuthenticationException::class);
+        $this->expectExceptionMessageMatches('/Missing or invalid "file"/');
         // create ourselves a new test instance
         $this->initTestEnvironment('I_do_not_exist_at_all');
     }
@@ -116,13 +116,12 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
      * Tests if we are deflected using an invalid auth string and the default adapter with a crypt hashed password
      *
      * @return void
-     * @expectedException AppserverIo\Http\Authentication\AuthenticationException
      */
     public function testInvalidAuthDefaultAdapterCryptAlgorithm()
     {
-
+        $this->expectException(\AppserverIo\Http\Authentication\AuthenticationException::class);
         // prepare the mock request instance
-        $mockRequest = $this->getMock('AppserverIo\Psr\HttpMessage\RequestInterface');
+        $mockRequest = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\RequestInterface')->getMock();
         $mockRequest->expects($this->once())
                     ->method('getMethod')
                     ->willReturn(Protocol::METHOD_POST);
@@ -132,7 +131,7 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
                     ->willReturn($this->getInvalidAuthString());
 
         // prepare the mock response instance
-        $mockResponse = $this->getMock('AppserverIo\Psr\HttpMessage\ResponseInterface');
+        $mockResponse = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\ResponseInterface')->getMock();
 
         $this->testClass->init($mockRequest, $mockResponse);
         $this->testClass->authenticate($mockResponse);
@@ -142,16 +141,15 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
      * Tests if we are deflected using an invalid auth string and the default adapter with a Apr1Md5 hashed password
      *
      * @return void
-     * @expectedException AppserverIo\Http\Authentication\AuthenticationException
      */
     public function testInvalidAuthDefaultAdapterApr1md5Algorithm()
     {
-
+        $this->expectException(\AppserverIo\Http\Authentication\AuthenticationException::class);
         // create ourselves a new test instance
         $this->initTestEnvironment('htpasswd_apr1md5');
 
         // prepare the mock request instance
-        $mockRequest = $this->getMock('AppserverIo\Psr\HttpMessage\RequestInterface');
+        $mockRequest = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\RequestInterface')->getMock();
         $mockRequest->expects($this->once())
                     ->method('getMethod')
                     ->willReturn(Protocol::METHOD_POST);
@@ -161,7 +159,7 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
                     ->willReturn($this->getInvalidAuthString());
 
         // prepare the mock response instance
-        $mockResponse = $this->getMock('AppserverIo\Psr\HttpMessage\ResponseInterface');
+        $mockResponse = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\ResponseInterface')->getMock();
 
         $this->testClass->init($mockRequest, $mockResponse);
         $this->testClass->authenticate($mockResponse);
@@ -171,15 +169,15 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
      * Tests if we are deflected using an invalid auth string and the default adapter with a Sha1 hashed password
      *
      * @return void
-     * @expectedException AppserverIo\Http\Authentication\AuthenticationException
      */
     public function testInvalidAuthDefaultAdapterSha1Algorithm()
     {
+        $this->expectException(\AppserverIo\Http\Authentication\AuthenticationException::class);
         // create ourselves a new test instance
         $this->initTestEnvironment('htpasswd_sha1');
 
         // prepare the mock request instance
-        $mockRequest = $this->getMock('AppserverIo\Psr\HttpMessage\RequestInterface');
+        $mockRequest = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\RequestInterface')->getMock();
         $mockRequest->expects($this->once())
                     ->method('getMethod')
                     ->willReturn(Protocol::METHOD_POST);
@@ -189,7 +187,7 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
                     ->willReturn($this->getInvalidAuthString());
 
         // prepare the mock response instance
-        $mockResponse = $this->getMock('AppserverIo\Psr\HttpMessage\ResponseInterface');
+        $mockResponse = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\ResponseInterface')->getMock();
 
         $this->testClass->init($mockRequest, $mockResponse);
         $this->testClass->authenticate($mockResponse);
@@ -204,7 +202,7 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
     {
 
         // prepare the mock request instance
-        $mockRequest = $this->getMock('AppserverIo\Psr\HttpMessage\RequestInterface');
+        $mockRequest = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\RequestInterface')->getMock();
         $mockRequest->expects($this->once())
                     ->method('getMethod')
                     ->willReturn(Protocol::METHOD_POST);
@@ -214,7 +212,7 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
                     ->willReturn($this->getValidAuthString());
 
         // prepare the mock response instance
-        $mockResponse = $this->getMock('AppserverIo\Psr\HttpMessage\ResponseInterface');
+        $mockResponse = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\ResponseInterface')->getMock();
 
         $this->testClass->init($mockRequest, $mockResponse);
         $this->assertNull($this->testClass->authenticate($mockResponse));
@@ -231,7 +229,7 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
         $this->initTestEnvironment('htpasswd_apr1md5');
 
         // prepare the mock request instance
-        $mockRequest = $this->getMock('AppserverIo\Psr\HttpMessage\RequestInterface');
+        $mockRequest = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\RequestInterface')->getMock();
         $mockRequest->expects($this->once())
                     ->method('getMethod')
                     ->willReturn(Protocol::METHOD_POST);
@@ -241,7 +239,7 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
                     ->willReturn($this->getValidAuthString());
 
         // prepare the mock response instance
-        $mockResponse = $this->getMock('AppserverIo\Psr\HttpMessage\ResponseInterface');
+        $mockResponse = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\ResponseInterface')->getMock();
 
         $this->testClass->init($mockRequest, $mockResponse);
         $this->assertNull($this->testClass->authenticate($mockResponse));
@@ -258,7 +256,7 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
         $this->initTestEnvironment('htpasswd_sha1');
 
         // prepare the mock request instance
-        $mockRequest = $this->getMock('AppserverIo\Psr\HttpMessage\RequestInterface');
+        $mockRequest = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\RequestInterface')->getMock();
         $mockRequest->expects($this->once())
                     ->method('getMethod')
                     ->willReturn(Protocol::METHOD_POST);
@@ -268,7 +266,7 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
                     ->willReturn($this->getValidAuthString());
 
         // prepare the mock response instance
-        $mockResponse = $this->getMock('AppserverIo\Psr\HttpMessage\ResponseInterface');
+        $mockResponse = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\ResponseInterface')->getMock();
 
         $this->testClass->init($mockRequest, $mockResponse);
         $this->assertNull($this->testClass->authenticate($mockResponse));
@@ -283,7 +281,7 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
     {
 
         // prepare the mock request instance
-        $mockRequest = $this->getMock('AppserverIo\Psr\HttpMessage\RequestInterface');
+        $mockRequest = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\RequestInterface')->getMock();
         $mockRequest->expects($this->once())
                     ->method('getMethod')
                     ->willReturn(Protocol::METHOD_POST);
@@ -293,7 +291,7 @@ class BasicAuthenticationTest extends \PHPUnit_Framework_TestCase
                     ->willReturn($this->getValidAuthString());
 
         // prepare the mock response instance
-        $mockResponse = $this->getMock('AppserverIo\Psr\HttpMessage\ResponseInterface');
+        $mockResponse = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\ResponseInterface')->getMock();
 
         $this->testClass->init($mockRequest, $mockResponse);
         $this->assertEquals('appserver', $this->testClass->getUsername());

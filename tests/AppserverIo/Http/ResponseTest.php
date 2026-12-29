@@ -28,7 +28,7 @@ namespace AppserverIo\Http;
  * @link      https://github.com/appserver-io/http
  * @link      https://www.appserver.io
  */
-class ResponseTest extends \PHPUnit_Framework_TestCase {
+class ResponseTest extends \PHPUnit\Framework\TestCase {
 
     /**
      * @var HttpResponse
@@ -40,7 +40,7 @@ class ResponseTest extends \PHPUnit_Framework_TestCase {
      *
      * @return void
      */
-    public function setUp() {
+    public function setUp(): void {
         $this->response = new HttpResponse();
     }
 
@@ -451,10 +451,10 @@ class ResponseTest extends \PHPUnit_Framework_TestCase {
     /**
      * Test's get cookie when not exists on response
      *
-     * @expectedException AppserverIo\Http\HttpException
      */
     public function testGetCookieWhenNotExists()
     {
+        $this->expectException(\AppserverIo\Http\HttpException::class);
         $response = $this->response;
         $response->getCookie('testcookie01');
     }

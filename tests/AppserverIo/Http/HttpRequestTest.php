@@ -28,7 +28,7 @@ namespace AppserverIo\Http;
  * @link      https://github.com/appserver-io/http
  * @link      https://www.appserver.io
  */
-class HttpRequestTest extends \PHPUnit_Framework_TestCase
+class HttpRequestTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -43,7 +43,7 @@ class HttpRequestTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->request = new HttpRequest();
     }

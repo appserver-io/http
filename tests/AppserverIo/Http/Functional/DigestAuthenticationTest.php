@@ -32,7 +32,7 @@ use AppserverIo\Psr\HttpMessage\Protocol;
  * @link      https://github.com/appserver-io/http
  * @link      http://www.appserver.io/
  */
-class DigestAuthenticationTest extends \PHPUnit_Framework_TestCase
+class DigestAuthenticationTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -54,7 +54,7 @@ class DigestAuthenticationTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->config = array(
             'type' => '\AppserverIo\Http\Authentication\DigestAuthentication',
@@ -88,13 +88,12 @@ class DigestAuthenticationTest extends \PHPUnit_Framework_TestCase
      * Tests if we are deflected using an invalid auth string and the default adapter
      *
      * @return void
-     * @expectedException AppserverIo\Http\Authentication\AuthenticationException
      */
     public function testInvalidAuthDefaultAdapter()
     {
-
+        $this->expectException(\AppserverIo\Http\Authentication\AuthenticationException::class);
         // prepare the mock request instance
-        $mockRequest = $this->getMock('AppserverIo\Psr\HttpMessage\RequestInterface');
+        $mockRequest = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\RequestInterface')->getMock();
         $mockRequest->expects($this->once())
                     ->method('getMethod')
                     ->willReturn(Protocol::METHOD_GET);
@@ -104,7 +103,7 @@ class DigestAuthenticationTest extends \PHPUnit_Framework_TestCase
                     ->willReturn($this->getInvalidAuthString());
 
         // prepare the mock response instance
-        $mockResponse = $this->getMock('AppserverIo\Psr\HttpMessage\ResponseInterface');
+        $mockResponse = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\ResponseInterface')->getMock();
 
         $this->testClass->init($mockRequest, $mockResponse);
         $this->testClass->authenticate($mockResponse);
@@ -119,7 +118,7 @@ class DigestAuthenticationTest extends \PHPUnit_Framework_TestCase
     {
 
         // prepare the mock request instance
-        $mockRequest = $this->getMock('AppserverIo\Psr\HttpMessage\RequestInterface');
+        $mockRequest = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\RequestInterface')->getMock();
         $mockRequest->expects($this->once())
                     ->method('getMethod')
                     ->willReturn(Protocol::METHOD_GET);
@@ -129,7 +128,7 @@ class DigestAuthenticationTest extends \PHPUnit_Framework_TestCase
                     ->willReturn($this->getValidAuthString());
 
         // prepare the mock response instance
-        $mockResponse = $this->getMock('AppserverIo\Psr\HttpMessage\ResponseInterface');
+        $mockResponse = $this->getMockBuilder('AppserverIo\Psr\HttpMessage\ResponseInterface')->getMock();
 
         $this->testClass->init($mockRequest, $mockResponse);
         $this->assertNull($this->testClass->authenticate($mockResponse));

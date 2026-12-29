@@ -28,14 +28,14 @@ namespace AppserverIo\Http;
  * @link      https://github.com/appserver-io/http
  * @link      https://www.appserver.io
  */
-class CookieTest extends \PHPUnit_Framework_TestCase {
+class CookieTest extends \PHPUnit\Framework\TestCase {
 
     /**
      * Initializes parser object to test.
      *
      * @return void
      */
-    public function setUp() {
+    public function setUp(): void {
         // nothing to do yet
     }
 
